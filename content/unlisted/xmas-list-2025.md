@@ -1,5 +1,5 @@
 +++
-title = 'xmas list'
+title = 'xmas list 2025'
 draft = false
 build = { list = false }
 +++
