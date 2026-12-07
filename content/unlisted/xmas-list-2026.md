@@ -10,7 +10,21 @@ This is only here for guidance, always feel free to go off-list. **I do not need
 
 I will try and add more to this list as I get more ideas.
 
-> Heads up that I won't have much luggage space at all to carry things around, so feel free to ship to my apartment directly if you like. Alternatively, I can just ship it from the house myself if that's helpful. ☺️
+> Heads up that we won't have much luggage space at all to carry things around, so feel free to ship to my apartment directly if you like. Alternatively, I can just ship it from the house myself if that's helpful. ☺️
+
+## Board Games
+
+Angie and I would both love any of the following board games!
+I've linked to one place you can buy these, but should be the same if you get it from elsewhere.
+
+- [Take Time](https://store.asmodee.com/products/take-time)
+- [Magical Athlete: Second Wind](https://www.cmyk.games/products/magical-athlete-second-wind)
+- [SCOUT](https://oinkgames.com/en/games/analog/scout/)
+- [Heat: Pedal to the Metal](https://store.asmodee.com/products/heat)
+
+## Drew
+
+The following is Drew's xmas list:
 
 - [ES15S Electric Screwdriver](https://www.amazon.com/dp/B07952N5PH)
 - Pants, especially warm ones. size 32"W 34"L
@@ -22,3 +36,7 @@ I will try and add more to this list as I get more ideas.
 - Nice pair of sunglasses. I do not own any 🤗
 - A good raincoat, I am sorely lacking one
   - Safe size is adult large, or "adult medium long" if it's a brand that has sizing for lanky people like me
+
+## Angie
+
+The following is Angie's xmas list:
