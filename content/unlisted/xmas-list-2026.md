@@ -40,3 +40,8 @@ The following is Drew's xmas list:
 ## Angie
 
 The following is Angie's xmas list:
+
+- Book: [La sombra de viento (in Spanish)](https://a.co/d/09tkybEG)
+- [Silk Hair Ties](https://a.co/d/0h8aYagi)
+- Matcha set
+  - Any is great, [here's an example](https://a.co/d/0dnifnfu)
