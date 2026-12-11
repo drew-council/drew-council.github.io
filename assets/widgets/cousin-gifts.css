@@ -1,113 +1,100 @@
-/* Catppuccin Latte accents in light mode, Mocha in dark. */
+/* Solid family fills with dark text, matching the original spreadsheet. */
 .widget-cousin-gifts {
-  --cg-red: #d20f39;
-  --cg-green: #40a02b;
-  --cg-blue: #7287fd;
-  --cg-surface: var(--code-background);
-  margin: 2rem 0;
-  padding: 1.25rem;
-  border-radius: 12px;
-  background: var(--cg-surface);
+  --cg-red: #f5a3b8;
+  --cg-green: #a6e3a1;
+  --cg-blue: #b4befe;
+  --cg-ink: #1e1e2e;
+  --cg-accent: #8839ef;
+  width: fit-content;
+  max-width: 100%;
+  margin: 2rem 0 1rem;
 }
 
 .dark .widget-cousin-gifts {
-  --cg-red: #f38ba8;
-  --cg-green: #a6e3a1;
-  --cg-blue: #b4befe;
-}
-
-.widget-cousin-gifts .cg-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.widget-cousin-gifts .cg-title {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.widget-cousin-gifts .cg-year {
-  margin: 0;
-  font-size: 2.25rem;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.widget-cousin-gifts .cg-badge {
-  margin-top: 0.25rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--content-secondary);
-}
-
-.widget-cousin-gifts .cg-badge[data-kind="this year"] {
-  color: var(--code-border);
-  font-weight: 600;
+  --cg-accent: #cba6f7;
 }
 
 .widget-cousin-gifts button {
   font: inherit;
-  color: var(--content-primary);
-  background: transparent;
-  border: 1px solid
-    color-mix(in srgb, var(--content-secondary) 40%, transparent);
-  border-radius: 8px;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
   cursor: pointer;
 }
 
-.widget-cousin-gifts button:hover:not(:disabled) {
-  border-color: var(--code-border);
+.widget-cousin-gifts button:focus-visible {
+  outline: 2px solid var(--cg-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .widget-cousin-gifts button:disabled {
-  opacity: 0.3;
+  opacity: 0.25;
   cursor: default;
 }
 
 .widget-cousin-gifts .cg-nav {
-  width: 2.75rem;
-  height: 2.75rem;
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
-.widget-cousin-gifts .cg-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: 0.5rem 1.5rem;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.widget-cousin-gifts .cg-row {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
+  justify-content: space-between;
 }
 
-.widget-cousin-gifts .cg-row::before {
-  content: none;
-}
-
-.widget-cousin-gifts .cg-arrow {
+.widget-cousin-gifts .cg-step {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 2rem;
+  line-height: 1;
   color: var(--content-secondary);
 }
 
-.widget-cousin-gifts .cg-chip {
-  padding: 0.35rem 0.6rem;
+.widget-cousin-gifts .cg-step:hover:not(:disabled) {
+  color: var(--cg-accent);
+}
+
+.widget-cousin-gifts .cg-year {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.widget-cousin-gifts .cg-pairs {
+  margin: 1.25rem 0 0;
+}
+
+.widget-cousin-gifts .cg-group + .cg-group {
+  margin-top: 0.9rem;
+}
+
+.widget-cousin-gifts .cg-pair {
+  display: grid;
+  grid-template-columns: 8rem auto 8rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.widget-cousin-gifts .cg-pair dt,
+.widget-cousin-gifts .cg-pair dd {
+  margin: 0;
+}
+
+.widget-cousin-gifts .cg-arrow {
+  font-size: 1.25rem;
+  line-height: 1;
+  margin-top: -0.2em;
+  color: var(--content-secondary);
+}
+
+.widget-cousin-gifts .cg-person {
+  display: block;
+  padding: 0.4rem 0.5rem;
   border-radius: 6px;
-  border-left: 4px solid var(--cg-family);
-  background: color-mix(in srgb, var(--cg-family) 18%, transparent);
+  background: var(--cg-family);
+  color: var(--cg-ink);
+  font-weight: 600;
   text-align: center;
-  font-weight: 500;
 }
 
 .widget-cousin-gifts .cg-red {
@@ -122,26 +109,25 @@
   --cg-family: var(--cg-blue);
 }
 
-.widget-cousin-gifts .cg-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.widget-cousin-gifts .cg-back {
+  display: block;
+  margin: 1.25rem auto 0;
+  font-size: 0.9rem;
+  color: var(--cg-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.widget-cousin-gifts .cg-footer {
-  display: flex;
-  justify-content: center;
-  margin-top: 1rem;
-}
-
-.widget-cousin-gifts .cg-footer:has(> [hidden]) {
+.widget-cousin-gifts .cg-back[hidden] {
   display: none;
 }
 
-.widget-cousin-gifts .cg-back {
-  padding: 0.4rem 0.9rem;
-  font-size: 0.9rem;
+@media (max-width: 380px) {
+  .widget-cousin-gifts .cg-pair {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .widget-cousin-gifts {
+    width: auto;
+  }
 }

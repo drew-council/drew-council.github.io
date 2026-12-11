@@ -62,8 +62,8 @@ function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
-function chip(name: string): HTMLSpanElement {
-  return el("span", { className: `cg-chip cg-${FAMILY[name]}` }, name);
+function person(name: string): HTMLSpanElement {
+  return el("span", { className: `cg-person cg-${FAMILY[name]}` }, name);
 }
 
 function yearFromHash(): number | undefined {
@@ -71,81 +71,83 @@ function yearFromHash(): number | undefined {
   return Number.isFinite(y) && y >= CYCLE_START ? y : undefined;
 }
 
+// Givers grouped by family, matching the column order of the original table.
+const GROUPS: Family[] = ["red", "green", "blue"];
+
 function mount(root: HTMLElement): void {
   const thisYear = new Date().getFullYear();
   let year = yearFromHash() ?? thisYear;
 
   const prev = el("button", {
     type: "button",
-    className: "cg-nav",
+    className: "cg-step",
     ariaLabel: "Previous year",
     textContent: "‹",
   });
   const next = el("button", {
     type: "button",
-    className: "cg-nav",
+    className: "cg-step",
     ariaLabel: "Next year",
     textContent: "›",
   });
-  const title = el("h2", { className: "cg-year" });
-  const badge = el("span", { className: "cg-badge" });
-  const back = el("button", { type: "button", className: "cg-back" });
-  const list = el("ul", { className: "cg-list" });
-  list.setAttribute("aria-live", "polite");
+  const yearText = el("output", { className: "cg-year" });
+  const back = el("button", {
+    type: "button",
+    className: "cg-back",
+    textContent: `Back to ${thisYear}`,
+  });
 
-  root.replaceChildren(
+  const pairs = new Map<string, HTMLElement>();
+  const groups = GROUPS.map((family) =>
     el(
       "div",
-      { className: "cg-header" },
-      prev,
-      el("div", { className: "cg-title" }, title, badge),
-      next,
+      { className: "cg-group" },
+      ...GIVERS.filter((g) => FAMILY[g] === family).map((giver) => {
+        const dd = el("dd");
+        pairs.set(giver, dd);
+        return el(
+          "div",
+          { className: "cg-pair" },
+          el("dt", {}, person(giver)),
+          el("span", { className: "cg-arrow", ariaLabel: "gives to" }, "→"),
+          dd,
+        );
+      }),
     ),
+  );
+  const list = el("dl", { className: "cg-pairs" }, ...groups);
+
+  root.replaceChildren(
+    el("div", { className: "cg-nav" }, prev, yearText, next),
     list,
-    el("div", { className: "cg-footer" }, back),
+    back,
   );
 
   function render(): void {
-    title.textContent = String(year);
-    badge.textContent =
-      year === thisYear ? "this year" : year < thisYear ? "past" : "upcoming";
-    badge.dataset.kind = badge.textContent;
-    back.textContent = `Back to ${thisYear}`;
+    yearText.textContent = String(year);
     back.hidden = year === thisYear;
     prev.disabled = year <= CYCLE_START;
 
     const recipients = recipientsFor(year);
-    list.replaceChildren(
-      ...GIVERS.map((giver, i) =>
-        el(
-          "li",
-          { className: "cg-row" },
-          chip(giver),
-          el("span", { className: "cg-arrow", ariaHidden: "true" }, "→"),
-          el("span", { className: "cg-sr" }, " gives to "),
-          chip(recipients[i]),
-        ),
-      ),
+    GIVERS.forEach((giver, i) =>
+      pairs.get(giver)!.replaceChildren(person(recipients[i])),
     );
 
     const hash = year === thisYear ? "" : `#${year}`;
     history.replaceState(null, "", location.pathname + location.search + hash);
   }
 
-  function go(delta: number): void {
-    year = Math.max(CYCLE_START, year + delta);
+  function show(y: number): void {
+    year = Math.max(CYCLE_START, y);
     render();
   }
 
-  prev.addEventListener("click", () => go(-1));
-  next.addEventListener("click", () => go(1));
-  back.addEventListener("click", () => {
-    year = thisYear;
-    render();
-  });
+  prev.addEventListener("click", () => show(year - 1));
+  next.addEventListener("click", () => show(year + 1));
+  back.addEventListener("click", () => show(thisYear));
   root.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") go(-1);
-    if (e.key === "ArrowRight") go(1);
+    if (e.key === "ArrowLeft") show(year - 1);
+    if (e.key === "ArrowRight") show(year + 1);
   });
 
   render();
