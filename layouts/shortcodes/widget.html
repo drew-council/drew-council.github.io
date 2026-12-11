@@ -1,0 +1,19 @@
+{{- /*
+Mounts an interactive widget compiled from assets/widgets/<name>.ts.
+Optional assets/widgets/<name>.css is included alongside it.
+
+Usage: {{< widget "name" >}}
+*/ -}}
+{{- $name := .Get 0 -}}
+{{- with resources.Get (printf "widgets/%s.css" $name) | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
+<div id="widget-{{ $name }}" class="widget widget-{{ $name }}">
+  <noscript>This section needs JavaScript enabled.</noscript>
+</div>
+{{- $opts := dict "minify" hugo.IsProduction "target" "es2020" "format" "esm" }}
+{{- with resources.Get (printf "widgets/%s.ts" $name) | js.Build $opts | fingerprint }}
+<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- else }}
+{{- errorf "widget %q: assets/widgets/%s.ts not found" $name $name }}
+{{- end }}
