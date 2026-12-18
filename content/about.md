@@ -6,7 +6,7 @@ hidePagination = true # dont show ←Résumé link at bottom
 
 Hi! I'm Drew, also known as [@drew-council](https://github.com/drew-council).
 
-I'm an NYC-based software engineer working at [Dirac, Inc](https://www.diracinc.com/).
+I'm an NYC-based software engineer working at [Sheer Health](https://www.sheerhealth.com/).
 
 I love **backend and infrastructure**. I program a lot in **Go, Python, Rust, and C/C++**.
 
